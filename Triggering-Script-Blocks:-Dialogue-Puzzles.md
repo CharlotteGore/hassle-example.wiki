@@ -19,7 +19,7 @@ Let's break it down though.
 2  Please, stop messing me around and just give me the thing! -> begging
 ```
 
-First we have a number, in this case `2`, then a line of dialog for the player to choose, then a `jump to` instruction. In other words, if the player selects `Please, stop messing me around and just give me the thing!` then the game will jump to the `:begging` script block.
+First we have a number, in this case `2`. These aren't really used in Standard Options (See _conditional options_ below), but you need to number them anyway. Next is a line of dialog for the player to choose, then a `jump to` instruction. In other words, if the player selects `Please, stop messing me around and just give me the thing!` then the game will jump to the `:begging` script block.
 
 
 ## Conditional options
