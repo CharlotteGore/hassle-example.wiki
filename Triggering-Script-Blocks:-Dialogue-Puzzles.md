@@ -1,4 +1,4 @@
-HASSLE started life as a way of authoring dialogue puzzles, and is based on the dialog puzzle script format created by Ron Gilbert for Thimbleweed Park. It's designed to make authoring these puzzles easy and, speaking from experience, it works extremely well. 
+HASSLE started life as a way of authoring dialogue puzzles, and is based on the dialogue puzzle script format created by Ron Gilbert for Thimbleweed Park. It's designed to make authoring the rich, dynamic and complex dialogue puzzles Lucasarts were famous for fairly easy and, speaking from experience, it works extremely well. Basically authors get to spend more time writing jokes than they do fussing with flow charts and nodes.  
 
 ## Basic example
 
