@@ -14,7 +14,9 @@ First the characters `Cat` and `Human` say some lines of dialog. Next, we run a 
 
 ### Conditionals
 
-Lines of dialog can have conditions attached before they will play. This is a powerful tool for making dialogue a bit more varied and responsive to the changing conditions in your game world. For example:
+Lines of dialog can have conditions attached before they will play. This doesn't __block__ the script though. If a dialog option's conditions fail then the engine __skips__ the line of dialog and moves on to the next step. 
+
+This is a powerful tool for making dialogue more varied and responsive to the changing conditions in your game world. For example:
 
 ```hassle
 :random_greeting
