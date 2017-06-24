@@ -94,4 +94,4 @@ Human: Puzzle two woo!!
 
 ## Next
 
-We now have two ways of triggering script blocks. The first was by jumping from one script block to another, and now we have dialogue puzzles. The next way is [Object blocks](/objects) where we actually wire the game's puzzles up. 
+We now have two ways of triggering script blocks. The first was by jumping from one script block to another, and now we have dialogue puzzles. The next way is [Object blocks](https://github.com/CharlotteGore/hassle-example/wiki/Triggering-Script-Blocks:-Object-Blocks) where we actually wire the game's puzzles up. 
