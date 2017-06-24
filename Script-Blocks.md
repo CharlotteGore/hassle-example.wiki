@@ -38,7 +38,14 @@ Human: I've already got the thing. [!taken_thing == YES]
 !seen_thing = YES 
 ```
 
-In this example we get a different line of dialogue the second time this script runs. The first time it runs, `!seen_thing_before` is `NO`, so the second line of dialogue definitely cannot be played. We will either play the first line or the third line depending on whether `!taken_thing` is `YES` or `NO`. The last line of the script sets `!seen_thing_before` to `YES`, which means the next time this script runs only the second or third lines can play, depending, again, on whether `!taken_thing` is `YES` or `NO`.
+In this example we get a different line of dialogue the second time this script runs. The first time it runs, `!seen_thing` is `NO`, so the second line of dialogue definitely cannot be played. We will either play the first line or the third line depending on whether `!taken_thing` is `YES` or `NO`. The last line of the script sets `!seen_thing` to `YES`, which means the next time this script runs only the second or third lines can play, depending, again, on whether `!taken_thing` is `YES` or `NO`. Maybe there's another script block for taking the thing which sets `!taken_thing`, like:
+
+```hassle
+:take_thing
+Human: Right, I'm taking that!
+{give(thing)}
+!taken_thing = YES
+```
 
 ### Functions
 
