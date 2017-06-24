@@ -32,10 +32,10 @@ You can also do multiple conditions to perform more complicated logic.
 
 ```hassle
 :look_at_thing
-Human: Oh. There's a thing inside! [!seen_thing_before == NO AND !taken_thing == NO]
-Human: The thing is still inside there. [!seen_thing_before == YES AND !taken_thing == NO]
-Human: It's empty now. [!taken_thing == YES]
-!seen_thing_before = YES 
+Human: Hey! It's a thing! [!seen_thing == NO AND !taken_thing == NO]
+Human: Yep. Still a thing [!seen_thing == YES AND !taken_thing == NO]
+Human: I've already got the thing. [!taken_thing == YES]
+!seen_thing= YES 
 ```
 
 In this example we get a different line of dialogue the second time this script runs. The first time it runs, `!seen_thing_before` is `NO`, so the second line of dialogue definitely cannot be played. We will either play the first line or the third line depending on whether `!taken_thing` is `YES` or `NO`. The last line of the script sets `!seen_thing_before` to `YES`, which means the next time this script runs only the second or third lines can play, depending, again, on whether `!taken_thing` is `YES` or `NO`.
