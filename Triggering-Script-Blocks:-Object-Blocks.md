@@ -1,0 +1,1 @@
+In HASSLE, an object can be either an interactable object played in the world (it has a hit box so players can click on it and probably has a sprite too).
