@@ -57,7 +57,7 @@ HASSLE as a language doesn't have a list of functions it supports, it leaves tha
 - `{destroy(inventoryObject)}`: Deletes `inventoryObject` from the player's inventory.
 - `{goToRoom(room, StartingPosition)}`: Unloads the current room and then loads and moves the player in `room` and has them starting at `StartingPosition`. The second condition is necessary because there are often several entrances to most rooms in most games. 
 - `{runCredits()}`: Essentially triggers the end of the game. A You Win button.
-- `Human: {goTo(PositionMark)}: Causes the named character `Human` to move to `PositionMark` inside the existing room.
+- `Human: {goTo(PositionMark)}`: Causes the named character `Human` to move to `PositionMark` inside the existing room.
 - `Human: {SomeAnimation}`: Equivalent to `Human: {runAnimation(SomeAnimation)}`. Running a specific animation on a character _is the default function_ on character. Here we're running `SomeAnimation` on `Human`.
 - `{pause(1.2)}`: Delays running the next step in the script for `1.2` seconds.
 
