@@ -1,5 +1,3 @@
-# Script Blocks
-
 Script blocks are simple lists of instructions for the game to follow. The most common instruction is to have a character say a line of dialog, but you can also set variables, edit the player's inventory and generally manipulate the game world.
 
 ### A Basic Example
