@@ -73,4 +73,4 @@ This jumps to `another_script_block` in `different_script.hassle`. This is prett
 
 ## Next
 
-Next we look at ways of triggering script blocks. First, [Dialog Puzzles](/Dialogpuzzles)
+Next we look at ways of triggering script blocks. First, [Dialog Puzzles](https://github.com/CharlotteGore/hassle-example/wiki/Triggering-Script-Blocks:-Dialog-Puzzles)
