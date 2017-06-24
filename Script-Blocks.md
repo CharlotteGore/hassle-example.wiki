@@ -1,4 +1,4 @@
-Script blocks are simple lists of instructions for the game to follow, and where the bulk of the work to progress the game's story and puzzles are actually done. The most common instruction is to have a character say a line of dialog, but you can also set variables, edit the player's inventory and generally manipulate the game world.
+Script blocks are simple lists of instructions for the game to follow, and where the bulk of the work to progress the game's story and puzzles are actually done. The most common instruction is to have a character say a line of dialogue, but you can also set variables, edit the player's inventory and generally manipulate the game world.
 
 ### A Basic Example
 
@@ -10,11 +10,11 @@ Human: Sorry Robert Meowney Jn, it's time to take you to the vet.
 Human: Hey, no scratching!
 ```
 
-First the characters `Cat` and `Human` say some lines of dialog. Next, we run a special function that removes `Cat` from the game world and places an (actually totally different) object called `cat` in the player's inventory. Finally we have another line of dialogue and we're done. 
+First the characters `Cat` and `Human` say some lines of dialogue. Next, we run a special function that removes `Cat` from the game world and places an (actually totally different) object called `cat` in the player's inventory. Finally we have another line of dialogue and we're done. 
 
 ### Conditionals
 
-Lines of dialog can have conditions attached before they will play. This doesn't __block__ the script though. If a dialog option's conditions fail then the engine __skips__ the line of dialog and moves on to the next step. 
+Lines of dialogue can have conditions attached before they will play. This doesn't __block__ the script though. If a line of dialogue's conditions aren't met then the engine __skips__ the line of dialogue and moves on to the next step. 
 
 This is a powerful tool for making dialogue more varied and responsive to the changing conditions in your game world. For example:
 
@@ -78,8 +78,8 @@ By default this will be another script block in the same HASSLE script, but you 
 -> different_script.another_script_block
 ```
 
-This jumps to `another_script_block` in `different_script.hassle`. This is pretty helpful when it comes to breaking things up into logical areas. These jumps are essential for returning players back to dialog puzzles. The player chooses an option which runs a script block containing the response, then jumps back to the list of options for the player to select another or exit.
+This jumps to `another_script_block` in `different_script.hassle`. This is pretty helpful when it comes to breaking things up into logical areas. These jumps are essential for returning players back to dialogue puzzles. The player chooses an option which runs a script block containing the response, then jumps back to the list of options for the player to select another or exit.
 
 ## Next
 
-Next we look at ways of triggering script blocks. First, [Dialog Puzzles](https://github.com/CharlotteGore/hassle-example/wiki/Triggering-Script-Blocks:-Dialog-Puzzles)
+Next we look at ways of triggering script blocks. First, [Dialogue Puzzles](https://github.com/CharlotteGore/hassle-example/wiki/Triggering-Script-Blocks:-Dialogue-Puzzles)
