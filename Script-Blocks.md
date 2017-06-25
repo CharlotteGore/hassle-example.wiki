@@ -34,9 +34,9 @@ You can also do multiple conditions to perform more complicated logic.
 
 ```hassle
 :look_at_thing
-Human: Hey! It's a thing! [!seen_thing == NO AND !taken_thing == NO]
-Human: Yep. Still a thing [!seen_thing == YES AND !taken_thing == NO]
-Human: I've already got the thing. [!taken_thing == YES]
+Human: Hey! It's a thing! [seen_thing == NO AND taken_thing == NO]
+Human: Yep. Still a thing [seen_thing == YES AND taken_thing == NO]
+Human: I've already got the thing. [taken_thing == YES]
 !seen_thing = YES 
 ```
 
@@ -79,6 +79,34 @@ By default this will be another script block in the same HASSLE script, but you 
 ```
 
 This jumps to `another_script_block` in `different_script.hassle`. This is pretty helpful when it comes to breaking things up into logical areas. These jumps are essential for returning players back to dialogue puzzles. The player chooses an option which runs a script block containing the response, then jumps back to the list of options for the player to select another or exit.
+
+## Future Versions
+
+The thinking here is to get rid of the syntax noise switching to a more natural language where possible. So one of the proposed suggestions is that functions become more like:
+
+```hassle
+Pickup Cat and add cat
+Replace cat with dog
+ChangeRoom to kitchen and start at StartRight
+```
+
+Perhaps setting global variables should be 
+
+```hassle
+Set seen_thing to YES
+```
+
+Jumping to a script block:
+
+```
+run lookat_block
+```
+
+It's possible that these sort of scripts would be easier to read and understand, as well as faster to type?
+
+## Questions
+
+One of the big unanswered questions is the wisdom of adding conditional jumps. Technically it's trivial to do, and conditional jumps would then make HASSLE turing complete. The problem is that once conditional jumps then the complexity of the scripts that can be written jumps exponentially, and thus the issue of adequate tooling comes up. Debugging, unit tests etc. 
 
 ## Next
 
