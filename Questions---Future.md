@@ -33,13 +33,24 @@ Jumping to a script block:
 run lookat_block
 ```
 
-It's possible that these sort of scripts would be easier to read and understand, as well as faster to type?
+## Alternatives...
+
+Going full natural language may not happen but it's possible that efforts to simplify the language and reduce some of the syntax noise would be helpful. Specifically, do we really need the moustache braces around function calls? Can we do away with using the exclamation point for setting global variables? Maybe setting flags and states should be functions rather than built into the language? Maybe the ternary operators for object blocks should just be IF/ELSE instead of `test ? true : false`, a construct familiar to C-style language coders but incomprehensible to everyone else?
 
 ## Questions
 
 One of the big unanswered questions is the wisdom of adding conditional jumps. Technically it's trivial to do, and conditional jumps would then make HASSLE turing complete. The problem is that once conditional jumps are available then the complexity of the scripts that can be written jumps exponentially, and thus the issue of adequate tooling comes up. More experience using HASSLE is required.
 
 The other big question is what I am provisionally calling asynchronous script blocks. These would be blocks that do not block the player, so they could theoretically run forever in a loop allowing characters and objects to perform scripted actions over time. Many of these could be running at once. This isn't a requirement for games where characters only ever do things in response to the player's actions but in terms of making scenes look more alive and interesting this is clearly the current highest priority.
+
+## How and When Things Will Change
+
+It's very easy to get carried away with ideas for features and ways that the language can be improved, so internally we have rules about WHEN changes can be made:
+
+- Bugs can and must be fixed immediately.
+- New Features or language changes can only be added between 'seasons'
+
+Seasons are groups of five or six games that together form a single arc. These would be the equivalent of a trade paperback in comics, which each game representing a single issue. The plan is to make these 5 or 6 games with the language and runtime as it is and _only then_ consider what changes are required. It's only really with experience of using the language in the real world and running up against real friction or limitations that good decisions can be made.
 
 ## Let's Talk!
 
