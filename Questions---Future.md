@@ -33,7 +33,8 @@ Jumping to a script block:
 run lookat_block
 ```
 
-## Alternatives...
+## Alternatives...
+
 
 Going full natural language may not happen but it's possible that efforts to simplify the language and reduce some of the syntax noise would be helpful. Specifically, do we really need the moustache braces around function calls? Can we do away with using the exclamation point for setting global variables? Maybe setting flags and states should be functions rather than built into the language? Maybe the ternary operators for object blocks should just be IF/ELSE instead of `test ? true : false`, a construct familiar to C-style language coders but incomprehensible to everyone else?
 
@@ -50,7 +51,14 @@ It's very easy to get carried away with ideas for features and ways that the lan
 - Bugs can and must be fixed immediately.
 - New Features or language changes can only be added between 'seasons'
 
-Seasons are groups of five or six games that together form a single arc. These would be the equivalent of a trade paperback in comics, which each game representing a single issue. The plan is to make these 5 or 6 games with the language and runtime as it is and _only then_ consider what changes are required. It's only really with experience of using the language in the real world and running up against real friction or limitations that good decisions can be made.
+Seasons are groups of five or six games that together form a single arc. These would be the equivalent of a trade paperback in comics, which each game representing a single issue. The plan is to make these 5 or 6 games with the language and runtime as it is and _only then_ consider what changes are required, and then our priorities have to be:
+
+- Does the feature fix a real problem the players have?
+- Does the feature add genuinely valuable new gameplay opportunities?
+- Does the feature offer concrete, measurable productivity improvements when constructing games?
+- Does it HAVE to be a language change?
+
+It's only really with experience of using the language in the real world and running up against real friction or limitations that good decisions can be made.
 
 ## Let's Talk!
 
