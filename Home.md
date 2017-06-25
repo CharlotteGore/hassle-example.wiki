@@ -1,10 +1,10 @@
 # The HASSLE Primer
 
-This is reference material for the HASSLE scripting language. HASSLE stands for Hexr Adventure System Scripting LanguagE. Hexr is a proprietary 2D game engine built with web technology (WebGL & WebAudio API etc) targeting Electron for distribution as a downloadable, native app. The _Hexr Adventure System_ is a set of Hexr Entities that support a verb based point and click adventure interface, related interactable objects and a system for playing back recorded dialogue with Lucasarts style captions and lip sync. A combination of HASSLE script files and data created in the Hexr Editor application are used to make adventure games.
+This is reference material for the first version of the HASSLE scripting language. HASSLE stands for Hexr Adventure System Scripting LanguagE. Hexr is a proprietary 2D game engine built with web technology (WebGL & WebAudio API etc) targeting Electron for distribution as a downloadable, native app. The _Hexr Adventure System_ is a set of Hexr Entities that support a verb based point and click adventure interface, related interactable objects and a system for playing back recorded dialogue with Lucasarts style captions and lip sync. A combination of HASSLE script files and data created in the Hexr Editor application are used to make adventure games.
 
-This documentation is about the HASSLE scripting language specifically, mostly for our own internal use but also as part of a 'working in the open' strategy. 
+This documentation is about the HASSLE scripting language specifically, mostly for our own internal use but also as part of a 'working in the open' strategy.
 
-Without further ado...
+It should be noted that this is a very early implementation and the language is not currently considered final. There are some inconsistencies that need ironing out, as well as perhaps moving in a more natural language direction for some of the more mechanic parts. 
 
 
 ## Blocks!!
