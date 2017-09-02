@@ -6,7 +6,7 @@ Script blocks are simple lists of instructions for the game to follow, and where
 :war_begins
 Cat: Meow!
 Human: Sorry Robert Meowney Jn, it's time to take you to the vet.
-{pickup(Cat, cat)}
+pickup(Cat, cat)
 Human: Hey, no scratching!
 ```
 
@@ -21,9 +21,9 @@ This is a powerful tool for making dialogue more varied and responsive to the ch
 ```hassle
 :random_greeting
 !random = RND 1 TO 3
-Human: Hello! [random == 1]
-Human: Hiya! [random == 2]
-Human: Ey up! [random == 3]
+Human: Hello! [!random == 1]
+Human: Hiya! [!random == 2]
+Human: Ey up! [!random == 3]
 ```
 
 Here we are setting a global variable `!random` to either 1, 2, or 3. Each of the subsequent lines will only play if `!random` equals the number it's looking for. In HASSLE, `==` tests if both sides are the same whilst `=` sets the left hand side to be the same as the right hand side. 
@@ -34,9 +34,9 @@ You can also do multiple conditions to perform more complicated logic.
 
 ```hassle
 :look_at_thing
-Human: Hey! It's a thing! [seen_thing == NO AND taken_thing == NO]
-Human: Yep. Still a thing [seen_thing == YES AND taken_thing == NO]
-Human: I've already got the thing. [taken_thing == YES]
+Human: Hey! It's a thing! [!seen_thing == NO AND !taken_thing == NO]
+Human: Yep. Still a thing [!seen_thing == YES AND !taken_thing == NO]
+Human: I've already got the thing. [!taken_thing == YES]
 !seen_thing = YES 
 ```
 
@@ -45,7 +45,7 @@ In this example we get a different line of dialogue the second time this script 
 ```hassle
 :take_thing
 Human: Right, I'm taking that!
-{give(thing)}
+give(thing)
 !taken_thing = YES
 ```
 
@@ -53,17 +53,19 @@ Human: Right, I'm taking that!
 
 HASSLE as a language doesn't have a list of functions it supports, it leaves that up to the implementation to decide but for _our_ implementation there are a small number of useful functions that can be added to _Script blocks_. 
 
-- `{pickup(ObjectInTheWorld, inventoryObject)}`: Adds `inventoryObject` to the player's inventory and destroys `ObjectInTheWorld` in the world, removing any sprites etc.
-- `{give(inventoryObject)}`: Adds `inventoryObject` to the player's inventory without destroying anything else.
-- `{replace(oldInventoryObject, newInventoryObject)}`: Deletes `oldInventoryObject` from the player's inventory and adds `newInventoryObject`
-- `{destroy(inventoryObject)}`: Deletes `inventoryObject` from the player's inventory.
-- `{goToRoom(room, StartingPosition)}`: Unloads the current room and then loads and moves the player in `room` and has them starting at `StartingPosition`. The second condition is necessary because there are often several entrances to most rooms in most games. 
-- `{runCredits()}`: Essentially triggers the end of the game. A You Win button.
-- `Human: {goTo(PositionMark)}`: Causes the named character `Human` to move to `PositionMark` inside the existing room.
-- `Human: {SomeAnimation}`: Equivalent to `Human: {runAnimation(SomeAnimation)}`. Running a specific animation on a character _is the default function_ on character. Here we're running `SomeAnimation` on `Human`.
+- `pickup(ObjectInTheWorld, inventoryObject)`: Adds `inventoryObject` to the player's inventory and destroys `ObjectInTheWorld` in the world, removing any sprites etc.
+- `give(inventoryObject)`: Adds `inventoryObject` to the player's inventory without destroying anything else.
+- `replace(oldInventoryObject, newInventoryObject)`: Deletes `oldInventoryObject` from the player's inventory and adds `newInventoryObject`
+- `destroy(inventoryObject)`: Deletes `inventoryObject` from the player's inventory.
+- `goToRoom(room, StartingPosition)`: Unloads the current room and then loads and moves the player in `room` and has them starting at `StartingPosition`. The second condition is necessary because there are often several entrances to most rooms in most games. 
+- `runCredits()`: Essentially triggers the end of the game. A You Win button.
+- `playSound(soundId)`: Plays a sound effect. This is blocking.
+- `Actor: {goTo(PositionMark)}`: Causes the named character `Human` to move to `PositionMark` inside the existing room.
+- `Actor: {teleportTo(PositionMark)}`: Instantly beam a character to a new location. Useful for making things appear and disappear on demand, to make characters look like they've just gone through doors etc, or have them only appear in a particular location once certain conditions are met.
+- `Human: {SomeAnimation}`: Shortcut for `Human: {runAnimation(SomeAnimation)}`. Running a specific animation on a character _is the default function_ on character. Here we're running `SomeAnimation` on `Human`.
 - `{pause(1.2)}`: Delays running the next step in the script for `1.2` seconds.
 
-These functions, together, are enough to put together a full point and click graphic adventure. The list of functions actually implemented in the game engine may grow over time but this seems to be a solid core. 
+These functions, together, are enough to accomplish most things required to build adventure games. The supported functions here are dependent on the HASSLE runtime, the language itself generally doesn't care. The list of functions actually implemented in our HASSLE runtime will almost certain grow over time but this seems to be a solid core. 
 
 ### Jumping to other script blocks
 
