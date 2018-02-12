@@ -34,53 +34,51 @@ You can also do multiple conditions to perform more complicated logic.
 
 ```hassle
 :look_at_thing
-Human: Hey! It's a thing! [!seen_thing == NO AND !taken_thing == NO]
-Human: Yep. Still a thing [!seen_thing == YES AND !taken_thing == NO]
-Human: I've already got the thing. [!taken_thing == YES]
+Human: Hey! It's a thing! [!seen_thing == NO AND notTaken(thing)]
+Human: Yep. Still a thing [!seen_thing == YES AND notTaken(thing)]
+Human: I've already got the thing. [taken(thing)]
 !seen_thing = YES 
 ```
 
-In this example we get a different line of dialogue the second time this script runs. The first time it runs, `!seen_thing` is `NO`, so the second line of dialogue definitely cannot be played. We will either play the first line or the third line depending on whether `!taken_thing` is `YES` or `NO`. The last line of the script sets `!seen_thing` to `YES`, which means the next time this script runs only the second or third lines can play, depending, again, on whether `!taken_thing` is `YES` or `NO`. Maybe there's another script block for taking the thing which sets `!taken_thing`, like:
+In this example we get a different line of dialogue the second time this script runs. The first time it runs, `!seen_thing` is `NO`, so the second line of dialogue definitely cannot be played. We will either play the first line or the third line depending on whether `notTaken(thing)` evaluates to `YES` or `NO`. The last line of the script sets `!seen_thing` to `YES`, which means the next time this script runs only the second or third lines can play, depending, again, on whether `notTaken(thing)` is `YES` or `NO`. 
 
-```hassle
-:take_thing
-Human: Right, I'm taking that!
-give(thing)
-!taken_thing = YES
-```
+`taken` and `notTaken` are some of the built in conditional functions for evaluating the player's inventory. More on this later. 
 
-### Functions
+### User Functions
 
-HASSLE as a language doesn't have a list of functions it supports, it leaves that up to the implementation to decide but for _our_ implementation there are a small number of useful functions that can be added to _Script blocks_. 
-
-- `pickup(ObjectInTheWorld, inventoryObject)`: Adds `inventoryObject` to the player's inventory and destroys `ObjectInTheWorld` in the world, removing any sprites etc.
-- `give(inventoryObject)`: Adds `inventoryObject` to the player's inventory without destroying anything else.
-- `replace(oldInventoryObject, newInventoryObject)`: Deletes `oldInventoryObject` from the player's inventory and adds `newInventoryObject`
-- `destroy(inventoryObject)`: Deletes `inventoryObject` from the player's inventory.
-- `goToRoom(room, StartingPosition)`: Unloads the current room and then loads and moves the player in `room` and has them starting at `StartingPosition`. The second condition is necessary because there are often several entrances to most rooms in most games. 
-- `runCredits()`: Essentially triggers the end of the game. A You Win button.
-- `playSound(soundId)`: Plays a sound effect. This is blocking.
-- `Actor: {goTo(PositionMark)}`: Causes the named character `Human` to move to `PositionMark` inside the existing room.
-- `Actor: {teleportTo(PositionMark)}`: Instantly beam a character to a new location. Useful for making things appear and disappear on demand, to make characters look like they've just gone through doors etc, or have them only appear in a particular location once certain conditions are met.
-- `Human: {SomeAnimation}`: Shortcut for `Human: {runAnimation(SomeAnimation)}`. Running a specific animation on a character _is the default function_ on character. Here we're running `SomeAnimation` on `Human`.
-- `{pause(1.2)}`: Delays running the next step in the script for `1.2` seconds.
-
-These functions, together, are enough to accomplish most things required to build adventure games. The supported functions here are dependent on the HASSLE runtime, the language itself generally doesn't care. The list of functions actually implemented in our HASSLE runtime will almost certain grow over time but this seems to be a solid core. 
+HASSLE as a language doesn't have a list of functions it supports, it leaves that up to the implementation to decide. A full list of the currently supported functions are [here](https://github.com/CharlotteGore/hassle-example/wiki/HASSLE-User-Functions). 
 
 ### Jumping to other script blocks
 
-You can jump to another script block with:
+You can jump to another script block in the same `.hassle` file with:
 ```hassle
 -> another_script_block
 ```
 
-By default this will be another script block in the same HASSLE script, but you can also jump to script blocks in different HASSLE scripts with:
+You can also jump to script blocks in different HASSLE scripts with:
 
 ```hassle
 -> different_script.another_script_block
 ```
 
 This jumps to `another_script_block` in `different_script.hassle`. This is pretty helpful when it comes to breaking things up into logical areas. These jumps are essential for returning players back to dialogue puzzles. The player chooses an option which runs a script block containing the response, then jumps back to the list of options for the player to select another or exit.
+
+## Conditional Jumps
+
+Hassle uses a somewhat ugly C style ternary (and sometimes binary) operator for conditionals. This is something we want to change eventually, but for now you can evaluate variables to make conditional jumps. Please note that jumps immediately terminate the current script block and no further lines of the script are evaluated. This is to keep Hassle's logic an 'OR of ANDs'
+
+```
+:random_jump
+!random = RND 1 TO 3
+!random == 1 ? -> random_one
+!random == 2 ? -> random_two : -> random_three
+```
+
+In this example if `!random` is one we run `:random_one`. If it's either 2 or 3, we continue onto the next line. Here we have a ternary operator. If `!random` is 2, then we run `:random_two` otherwise we run `:random_three`.
+
+## Condition Functions
+
+There are a number of utility functions that can be used as tests for conditions within Script Blocks saving an awful lot of work managing variables, these are `has` and `notHas` (player's current inventory), `had` and `notHad` (inventory that player used to have), `taken` and `notTaken` (inventory the player may have had or may still currently have), `inRoom` and `notInRoom` (the player's current location).   
 
 ## Next
 
