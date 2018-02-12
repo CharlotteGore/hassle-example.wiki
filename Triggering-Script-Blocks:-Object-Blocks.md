@@ -125,3 +125,7 @@ with(mallet) ? -> flatten_thing
 ```
 
 I expect this will make for cleaner, more easily readable script files so... this is probably going to happen. 
+
+## Next
+
+Next up is the final way of triggering script blocks. [Hassle Triggers](https://github.com/CharlotteGore/hassle-example/wiki/Triggering-Script-Blocks:-Triggers) where you kick off the dramatic ending once they've completed all three puzzles. 
