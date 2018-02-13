@@ -9,6 +9,7 @@ Verb Hooks are where the bulk of the game's interactivity is created, configurin
 ### Actors
 
 ```
+# old style
 *SomeActor
   name = Some Actor
   @angry = YES
@@ -19,6 +20,22 @@ Verb Hooks are where the bulk of the game's interactivity is created, configurin
   verbGive:
     with(bomb) ? -> detonateActor
     with(icecream) ? -> coolDownActor
+
+# new style
+*SomeActor
+  name = Some Actor
+  @angry = YES
+
+:SomeActor.onTalkTo:
+Player: Hello!
+
+:SomeActor.onLookAt
+Player: Oh boy he looks angry! [@SomeActor.angry == YES]
+Player: He looks not at all angry! [@SomeActor.angry == NO]
+
+:SomeActor.onGive
+with(bomb) ? -> detonateActor
+with(icecream) ? -> coolDownActor
 ```
 
 Actor blocks are denoted by an asterisk (aka a star, because they're stars). Each actor block needs a name, any number of verb hooks, and you can set _flags_. 
@@ -111,7 +128,7 @@ You are able to AND conditions together, like so:
 
 In earlier games made with Hassle, it was not possible to do conditional jumps within script blocks and so Object Blocks tended to become quite full of verb hooks. It is hoped that adding conditional jumps to script blocks will allow more dynamic content as well as allow Object Blocks to stay as minimal as possible. 
 
-One future proposed change is to do away with the verb hook syntax and use naming conventions to simply declare the verb handler like so:
+~~One future proposed change is to do away with the verb hook syntax and use naming conventions to simply declare the verb handler like so:~~ We implemented this so this is actually how newer hassle code will look -
 
 ```
 :SomeThing.onPickUp
@@ -124,7 +141,7 @@ Dog: Woof!
 with(mallet) ? -> flatten_thing
 ```
 
-I expect this will make for cleaner, more easily readable script files so... this is probably going to happen. 
+~~I expect this will make for cleaner, more easily readable script files so... this is probably going to happen.~~ We'll see about this! 
 
 ## Next
 
