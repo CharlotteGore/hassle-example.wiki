@@ -3,7 +3,7 @@ HASSLE started life as a way of authoring dialogue puzzles, and is based on the 
 ## Basic example
 
 ```hassle
-:options
+puzzle:options
 1  Give me that thing! -> ask_for_thing
 2  Say, nice weather we're having today isn't it? -> weather
 3  I've changed my mind. GOOD DAY SIR. -> bye
@@ -28,8 +28,8 @@ First we have a number, in this case `2`. These aren't really used in Standard O
 1  Hey! Hey you! -> shout [once]
 1  Oi! Listen to me! -> shout_louder [once]
 1  SHOUTING REALLY LOUD NOW -> final_straw [once]
-2  How about now? -> begin_chat [!got_megaphone == YES]
-3  Hey can I have your cricket bat? -> bat [!got_megaphone == YES AND !needs_bat]
+2  How about now? -> begin_chat [!got_megaphone]
+3  Hey can I have your cricket bat? -> bat [!got_megaphone AND !needs_bat]
 4  I give up! -> bye
 ```
 
@@ -66,30 +66,30 @@ This isn't compulsory or enforced though. You could, theoretically, trap your pl
 Here's an artificial and badly contrived example of jumping between two different dialog puzzles. Note that the `:done` block doesn't have a `jump` at the end, so this just returns control back to the player and the game continues as normal. 
 
 ```hassle
-:first
+puzzle:first
 1  I love puzzle one! -> one
 2  Hmm let's try puzzle two! -> two
 3  I AM BORED NOW -> done
 
-:one
+scene:one
 Human: Puzzle One is the Best!
--> first
+run first
 
-:two
+scene:two
 Human: Jumping to puzzle two!
--> second
+run second
 
-:done
+scene:done
 Human: This is a boring game!
 
-:second
+puzzle:second
 1  I love puzzle two! -> yay
 2  Actually I hate puzzle two! -> one
 3  Actually bored of all this -> done
 
-:yay
+scene:yay
 Human: Puzzle two woo!!
--> second
+run second
 ```
 
 ## Next
