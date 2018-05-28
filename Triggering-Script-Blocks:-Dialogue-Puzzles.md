@@ -29,7 +29,7 @@ First we have a number, in this case `2`. These aren't really used in Standard O
 1  Oi! Listen to me! -> shout_louder [once]
 1  SHOUTING REALLY LOUD NOW -> final_straw [once]
 2  How about now? -> begin_chat [!got_megaphone]
-3  Hey can I have your cricket bat? -> bat [!got_megaphone AND !needs_bat]
+3  Hey can I have your cricket bat? -> bat [!got_megaphone !needs_bat]
 4  I give up! -> bye
 ```
 
